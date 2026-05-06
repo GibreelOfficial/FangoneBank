@@ -1,0 +1,70 @@
+{% load django_bootstrap5 %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fangone Bank</title>
+    {% bootstrap_css %}
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top bg-body-tertiary bg-opacity-75 border-bottom border-secondary-subtle" style="backdrop-filter: blur(10px);">
+      <div class="container">
+        <a class="navbar-brand fw-bold tracking-tight" href="#">
+          <span class="text-primary">Fangone</span> Bank
+        </a>
+        
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMain">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+            <li class="nav-item"><a class="nav-link active px-3" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link px-3" href="#">Accounts</a></li>
+            <li class="nav-item"><a class="nav-link px-3" href="#">Login</a></li>
+            
+            <!-- Theme Toggle Button -->
+            <li class="nav-item ms-lg-3">
+              <button class="btn btn-link nav-link px-2" id="themeToggler" type="button" aria-label="Toggle theme">
+                <i class="bi bi-sun-fill" id="themeIcon"></i>
+              </button>
+            </li>
+            
+            <li class="nav-item ms-lg-2">
+              <a class="btn btn-primary btn-sm rounded-pill px-4" href="{% url 'auth_register' %}">Get Started</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    {% block content %}
+    
+    {% endblock content %}
+    {% bootstrap_javascript %}
+  <script>
+    const themeToggler = document.getElementById('themeToggler');
+    const themeIcon = document.getElementById('themeIcon');
+    const htmlElement = document.documentElement;
+
+    // Function to set theme
+    const setTheme = (theme) => {
+        htmlElement.setAttribute('data-bs-theme', theme);
+        localStorage.setItem('theme', theme);
+        themeIcon.className = theme === 'dark' ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
+    };
+
+    // Toggle listener
+    themeToggler.addEventListener('click', () => {
+        const currentTheme = htmlElement.getAttribute('data-bs-theme');
+        setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    });
+
+    // Initialize theme on load
+    const savedTheme = localStorage.getItem('theme') || 
+                      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    setTheme(savedTheme);
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Hero Section with Modern Gradient and Border-Subtle -->
+    <div class="p-5 mb-5 rounded-4 border border-primary-subtle shadow-sm bg-body-tertiary">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-extrabold mb-3 tracking-tight">Financial Freedom, <span class="text-primary">Redefined.</span></h1>
+                <p class="fs-5 text-secondary mb-4">Secure, fast, and reliable banking solutions tailored for your future. Manage your assets with confidence using our advanced digital platform.</p>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                    <a href="{% url 'auth_register' %}" class="btn btn-primary btn-lg px-4 me-md-2 rounded-pill">Open an Account</a>
+                    <button type="button" class="btn btn-outline-secondary btn-lg px-4 rounded-pill">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row g-4 py-5 row-cols-1 row-cols-lg-3">
+        <div class="col">
+            <div class="card h-100 border-0 shadow-sm bg-body-secondary p-3 rounded-4">
+                <div class="card-body">
+                    <div class="feature-icon d-inline-flex align-items-center justify-content-center text-primary fs-2 mb-3">
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+                    <h3 class="h4 fw-bold">Personal Banking</h3>
+                    <p class="text-secondary">Tailored savings accounts and personal loans designed to help you reach your financial milestones faster.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100 border-0 shadow-sm bg-body-secondary p-3 rounded-4">
+                <div class="card-body">
+                    <div class="feature-icon d-inline-flex align-items-center justify-content-center text-primary fs-2 mb-3">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <h3 class="h4 fw-bold">Enterprise Banking</h3>
+                    <p class="text-secondary">Comprehensive business tools and accounts to manage your enterprise cash flow seamlessly.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card h-100 border-0 shadow-sm bg-body-secondary p-3 rounded-4">
+                <div class="card-body">
+                    <div class="feature-icon d-inline-flex align-items-center justify-content-center text-primary fs-2 mb-3">
+                        <i class="bi bi-globe"></i>
+                    </div>
+                    <h3 class="h4 fw-bold">Global Markets</h3>
+                    <p class="text-secondary">Stay ahead with real-time insights into currency fluctuations and international trade opportunities.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

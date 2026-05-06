@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block content %}
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+    <div class="card border-0 shadow-lg rounded-4 bg-body-tertiary p-4 p-md-5" style="max-width: 450px; width: 100%;">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold tracking-tight">Create Account</h2>
+            <p class="text-secondary">Join Fangone Bank today</p>
+        </div>
+        
+        <form method="post" class="form">
+            {% csrf_token %}
+            {% bootstrap_form form %}
+            
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-primary btn-lg rounded-pill">Sign Up</button>
+            </div>
+        </form>
+        
+        <div class="text-center mt-4">
+            <p class="small text-secondary">Already have an account? <a href="{% url 'auth_login' %}" class="text-decoration-none">Log In</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
